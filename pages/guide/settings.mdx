@@ -1,0 +1,59 @@
+---
+title: Settings
+description: Choose the browser, timeouts, retries, recordings, viewport, language and theme.
+---
+
+# Settings
+
+Open **Settings** from the gear icon at the bottom of the activity bar. Changes are saved straight away.
+
+## Run configuration
+
+These settings apply to every test run in the app.
+
+### Browser
+
+Pick the browser tests run in, **Edge** or **Chrome**, and whether the window is visible. **Headless** runs without a window, which is faster; switch to **Headed** to watch a test click through your app.
+
+<img src="/images/settings-browser.png" alt="Settings, Browser: Edge or Chrome, and the Headed / Headless switch" width="680" />
+
+### Test Execution
+
+<img src="/images/settings-execution.png" alt="Settings, Test Execution: retries, workers, fully parallel, and test, action and navigation timeouts" width="680" />
+
+| Setting | What it does |
+|---|---|
+| **Retries** | Re-runs a failed test up to 3 times. A test that passes on a retry is reported as flaky. |
+| **Workers** | How many tests run at the same time (1, 2, 4 or 8). |
+| **Fully Parallel** | Runs all tests in parallel. |
+| **Test Timeout** | The longest one test may take. |
+| **Action Timeout** | The longest one step (a click, a fill) may wait. |
+| **Navigation Timeout** | The longest a page may take to load. |
+
+If tests fail with timeouts on a slow app or server, raise the action and navigation timeouts before changing the tests.
+
+### Capture
+
+When to record a **screenshot**, a **video** of the browser, and a **trace** (a `.zip` you can open with `playwright show-trace`): **Off**, **On Failure**, **On Retry** or **Always**. Recording only on failure keeps run folders small.
+
+### Viewport
+
+The browser window size used during runs: pick a preset (1280×720, 1366×768, 1920×1080, or 375×812 for a phone) or enter a custom size.
+
+### Browser Behaviour
+
+- **Slow Motion**: a delay between actions, handy when watching a headed run.
+- **Color Scheme**: the light or dark preference your app sees.
+- **Locale**: the browser's language and region.
+- **Ignore HTTPS Errors**: for test servers with self-signed certificates.
+
+## App
+
+- **Appearance**: light or dark theme.
+- **Language**: the app's language (English, Deutsch, Español, Français, 日本語, Русский, 中文).
+- **Logs**: how long daily log files are kept. See [Installation](/guide/installation#log-files) for where they are.
+- **Command line**: registers the `autoreg` command on this machine, so you can run scenarios, triage failures, file defects and verify fixes from any terminal. In CI you don't need this; see [CLI and CI pipelines](/guide/cli).
+
+## AI model
+
+Change the model from the selector in Reggie's message box. No restart is needed; see [Installation](/guide/installation#3-choose-your-ai-model-optional).

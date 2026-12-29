@@ -1,0 +1,85 @@
+---
+title: Spec Updates (Deltas)
+description: When your app changes, re-run the skill and AutoReg updates only the tests the change touched.
+---
+
+# Spec Updates (Deltas)
+
+Apps change. When they do, you don't regenerate your whole test suite: re-run the `generate-autoreg` skill, and AutoReg updates **only the tests your change touched**. New features get new tests, changed ones are updated, removed ones are deleted, and everything else is left alone.
+
+> Spec updates need a signed [`autoreg.md`](/guide/autoreg-md). A [Quick Start](/guide/start-without-spec) workflow has no spec to compare against. [Upgrade it](/guide/start-without-spec#upgrade-to-autoregmd-later) to get spec updates.
+
+## 1. Re-run the skill after you change your app
+
+In your coding agent, run the skill again on the same project:
+
+```
+/generate-autoreg /path/to/autoreg-workflow /path/to/app/src
+```
+
+The first run saved a baseline of your app (`baseline.json`), so this run is a **delta**: the skill compares your source code with that baseline and works out which features changed. If more than 60% of the features changed, it recommends a full regeneration instead. It then writes three files in the workflow folder:
+
+| File | What it is |
+|---|---|
+| `autoreg.md` | The new, re-signed spec |
+| `delta.json` | Exactly what changed: features and scenarios added, changed and removed |
+| `autoreg.delta.md` | A readable, signed summary of the same changes |
+
+Always re-run the skill instead of editing `autoreg.md` by hand. A hand-edited spec fails its signature check.
+
+## 2. AutoReg tells you the spec changed
+
+While the workflow is open, AutoReg watches for a new `delta.json`. When one appears, a banner pops up at the bottom of the window: **"Your spec changed (v3 → v4). Update the affected tests?"** Click **Review changes** (Reggie opens and starts the dry run), or tell Reggie *"apply the spec delta"* yourself. Click **Later** to decide another time.
+
+## 3. Review the plan, then approve it once
+
+Reggie first does a **dry run** and changes nothing. It shows the plan grouped by what will happen:
+
+```
+New (2)        scenario-012  Apply a discount code at checkout
+               scenario-013  Reject an expired discount code
+Updated (1)    scenario-004  Reach the free-shipping threshold   (threshold $50 → $75)
+Deleted (1)    scenario-009  Pay with a gift card                 (feature removed)
+Unchanged (8)
+```
+
+Then it asks once: **"Apply this delta — 2 new, 1 updated, 1 deleted?"**
+
+- **Yes, apply all** applies the whole plan.
+- **Let me review one by one** walks through each change, asking each time.
+- **Cancel** changes nothing.
+
+Deleted scenarios are always listed by name in the question, because a deletion can't be undone.
+
+New and restructured tests are generated against your live app (UI) or the new endpoint table (API), so their selectors and requests are real. Deleted tests are also removed from your plans, and `delta.applied.json` records what was applied, so the same delta is never applied twice.
+
+## Tests you added in chat
+
+Tests you asked Reggie to add yourself aren't in `autoreg.md`, so a delta never changes them. If one belongs to a feature the delta removes, Reggie lists it after the plan and you decide whether to keep or delete it.
+
+## When something doesn't line up
+
+- **"delta.json is out of date"**: `autoreg.md` changed after the delta was written. Re-run the skill.
+- **Signature check fails**: the spec or delta was edited by hand. Re-run the skill.
+- **Already applied**: nothing to do. Reggie only finishes any tests that were still waiting to be generated.
+
+## Spec drift: the app changed, the spec didn't
+
+AutoReg also notices when a test fails because your app's source changed **after** the spec was generated. Reggie names the changed files and asks what you want to do:
+
+- **File a defect for my coding agent anyway**: the defect carries a drift note.
+- **I'll re-run generate-autoreg first**: then apply the delta as above.
+- **Ignore for now.**
+
+Reggie never "fixes" the test to match a drifted app, because that would hide a real change. See [Fixing defects](/guide/fixing-defects).
+
+## Files involved
+
+```
+<app source>/.autoreg/ui/
+├── autoreg.md            ← current signed spec
+├── autoreg.delta.md      ← signed summary of the last change
+├── delta.json            ← the change itself
+├── delta.applied.json    ← record of the delta that was applied
+└── baseline.json         ← the spec version and source fingerprints the tests are built on
+```

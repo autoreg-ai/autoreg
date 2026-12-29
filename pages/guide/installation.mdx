@@ -16,7 +16,23 @@ Grab the installer for your OS from the download page:
 | macOS (Apple Silicon & Intel) | `AutoReg.dmg` — open and drag AutoReg to Applications |
 | Windows 10+ | `AutoReg Setup.exe` — run the installer and follow the prompts |
 
-## 2. Choose your AI model (optional)
+## 2. Sign in
+
+Launch AutoReg and sign in with **Google**, **GitHub**, or an email and password (choose **Sign up** to create an account). Sign-in with Google or GitHub opens your browser; come back to the app when it's done.
+
+Your account holds your **credits**, which pay for Reggie's AI work: generating, fixing and analysing tests. Running a test with the ▶ button uses no credits.
+
+- New accounts start with **400 credits**. 1 credit = $0.01 of AI usage.
+- The chip at the top of Reggie's panel shows what's left. Hover it for the split between Pro and bought credits.
+- Buy more, or subscribe to **Pro** (2,000 credits every month), at [autoreg.sh/pricing](https://autoreg.sh/pricing).
+
+Your workflows, tests and run results stay on your computer. AutoReg's cloud handles sign-in, credits, AI requests, spec signature checks and diagnostic logs; see the [Privacy Policy](https://autoreg.sh/privacy).
+
+Once you're signed in you'll see the home screen:
+
+<img src="/images/welcome.png" alt="The AutoReg home screen with the New Workflow and Open Workflow buttons" width="560" />
+
+## 3. Choose your AI model (optional)
 
 AutoReg works out of the box with the default model. You can switch models any time via the chat composer — no restart needed:
 
@@ -28,7 +44,9 @@ AutoReg works out of the box with the default model. You can switch models any t
 
 More model providers are coming soon.
 
-## 3. Install the AutoReg skill
+## 4. Install the AutoReg skill (optional for a first try)
+
+> **Just want to try AutoReg?** Skip this step: [Quick Start](/guide/start-without-spec) builds your first test from your app's URL or a Swagger link, with no `autoreg.md`. Install the skill when you want tests grounded in your source code.
 
 `autoreg.md` — the spec AutoReg needs to generate your tests — is produced by the **AutoReg: Skill Installer** extension, not written by hand. It installs in seconds into any repository, application, or project:
 
@@ -65,12 +83,13 @@ Max 100 MB per file; archived with `_N` suffix on rotation.
 ## Checklist
 
 - [ ] Installer downloaded from [autoreg.sh/download](https://autoreg.sh/download) and app installed
-- [ ] AutoReg launches
+- [ ] AutoReg launches and you're signed in
 - [ ] **AutoReg: Skill Installer** extension installed in your editor
-- [ ] `autoreg.md` generated with the skill
+- [ ] `autoreg.md` generated with the skill — or a first scenario created with [Quick Start](/guide/start-without-spec)
 
 ## Next steps
 
+- [Quick Start (no autoreg.md)](/guide/start-without-spec) — your first test from just a URL
 - [What is autoreg.md](/guide/autoreg-md) — the spec that drives everything
 - [Generating autoreg.md](/guide/generate-spec) — auto-generate the spec from source code
 - [Generating tests](/guide/generate-tests) — create your first workflow

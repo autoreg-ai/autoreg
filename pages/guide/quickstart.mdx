@@ -9,7 +9,7 @@ description: Cheat sheet for common AutoReg commands and chat prompts.
 
 1. Download the installer for your OS: [autoreg.sh/download](https://autoreg.sh/download)
 2. Launch AutoReg
-3. Install the **AutoReg: Skill Installer** VS Code extension to [auto-generate your spec](/guide/generate-spec)
+3. Either click **New Workflow**, enter your app's URL or a Swagger link and choose **Quick start with Reggie** ([no autoreg.md needed](/guide/start-without-spec)), or install the **AutoReg: Skill Installer** VS Code extension to [auto-generate your spec](/guide/generate-spec)
 
 ## Keyboard shortcuts
 
@@ -69,7 +69,7 @@ description: Cheat sheet for common AutoReg commands and chat prompts.
 
 ```
 <app source>/.autoreg/ui/
-├── autoreg.md           ← your spec (required for generation)
+├── autoreg.md           ← your spec (quickstart.md for a Quick Start workflow)
 ├── myworkflow.ar         ← manifest (auto-managed)
 ├── tests/
 │   └── scenario-NNN.json
@@ -85,7 +85,7 @@ description: Cheat sheet for common AutoReg commands and chat prompts.
 └── fixes/                  ← your coding agent's fix reports
 ```
 
-The workflow lives under your app source at `.autoreg/ui/` or `.autoreg/api/`. Your coding agent can find defects there directly; Reggie also shows each defect path.
+The workflow lives under your app source at `.autoreg/ui/` or `.autoreg/api/` (a Quick Start workflow: under `Documents/AutoReg/<app>/`). Your coding agent can find defects there directly; Reggie also shows each defect path.
 
 ## Generating `autoreg.md` from source code
 
@@ -133,10 +133,15 @@ Run it without arguments and it asks for the path Reggie showed you.
 ## Full guide pages
 
 - [Installation](/guide/installation)
+- [Quick Start (no autoreg.md)](/guide/start-without-spec)
 - [What is autoreg.md](/guide/autoreg-md)
 - [Generating autoreg.md](/guide/generate-spec)
 - [Generating Tests](/guide/generate-tests)
 - [Running & Managing Tests](/guide/manage-tests)
+- [Test Parameters & Environments](/guide/test-parameters)
+- [Reports & Run History](/guide/reports)
+- [Spec Updates (Deltas)](/guide/spec-updates)
 - [CLI and CI Pipelines](/guide/cli)
 - [Autohealing](/guide/autoheal)
 - [Fixing Defects with Your Coding Agent](/guide/fixing-defects)
+- [Settings](/guide/settings)

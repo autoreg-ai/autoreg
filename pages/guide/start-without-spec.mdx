@@ -1,0 +1,117 @@
+---
+title: Quick Start (no autoreg.md)
+description: Create your first test from just your app's URL or a Swagger link. No autoreg.md, no code, no setup.
+---
+
+# Quick Start: start from a URL
+
+You don't need an `autoreg.md` to start. Give AutoReg your app's web address, or a Swagger / OpenAPI link for an API. Reggie, the assistant in the right sidebar, asks what you want to test and builds your first scenario with you. Then press ▶ to run it.
+
+Quick Start is the fastest way to try AutoReg. It's built for anyone, technical or not: you answer questions in plain words, and you never edit files, selectors or JSON.
+
+## 1. Enter a URL
+
+1. Click **New Workflow** on the home screen (or press `Ctrl+N`).
+2. In **App Base URL**, enter either:
+   - your app's web address, such as `https://myshop.com` or `http://localhost:3000`; or
+   - a Swagger / OpenAPI link, such as `https://api.myshop.com/swagger.json` or a Swagger UI page.
+
+   You can leave out `https://`; AutoReg adds it.
+3. Leave the autoreg.md box empty and click **Quick start with Reggie**.
+
+<img src="/images/quick-start-url.png" alt="The New Workflow dialog with a URL entered and the Quick start with Reggie button" width="496" />
+
+The ⓘ next to **App Base URL** explains this in the app as well:
+
+<img src="/images/quick-start-tooltip.png" alt="The App Base URL tooltip: No autoreg.md? Just enter your app's URL or a Swagger link" width="496" />
+
+## 2. Answer Reggie's questions
+
+The dialog closes and Reggie opens with your URL. It asks at most two short questions, one at a time:
+
+1. **What is at the URL?** A website or web app, an API with a Swagger / OpenAPI link, or an API without Swagger. Reggie skips this question when the link is clearly a Swagger or OpenAPI document (for example, it ends in `.json`, `.yaml` or `.yml`, or contains `swagger`, `openapi` or `api-docs`).
+2. **Which test?** Describe it in a sentence, for example *"Log in with a valid account and land on the dashboard"*. Rough wording is fine.
+
+For an API with Swagger where you entered the API's own address, Reggie also asks for the Swagger link.
+
+## 3. Get your first scenario
+
+Reggie then works on its own:
+
+- **Website:** it opens your app in a real browser and finds the buttons, fields and links on the page.
+- **API:** it reads the Swagger / OpenAPI document (JSON or YAML, Swagger 2 or OpenAPI 3) and lists the endpoints.
+
+It writes the test, shows you its steps in plain English and asks **"Shall I save this as your first scenario?"**
+
+- **Save it:** the scenario appears in the **Tests** panel on the left, ready to run. Press ▶.
+- **I want to make changes:** say what to change; Reggie rewrites it and asks again.
+
+If your test needs values such as a password, set them under **Test Parameters** before you run it.
+
+## 4. Add more scenarios
+
+After the first save, Reggie suggests more tests based on what it found and on your goal, mixing positive and negative cases. Pick one, or choose:
+
+- **Generate a full test suite**: Reggie generates a complete set of scenarios and a plan.
+- **Run my first scenario**: run it now and see the result.
+- **That's all for now.**
+
+Every suggestion goes through the same "show steps → you approve → save" loop. Nothing is saved without your OK.
+
+## Where Quick Start workflows are saved
+
+Quick Start workflows don't need your app's source code, so they are saved under your Documents folder, one folder per app:
+
+```
+Documents/AutoReg/<app>/.autoreg/ui/      ← website
+Documents/AutoReg/<app>/.autoreg/api/     ← API
+├── quickstart.md          ← what Reggie learned about your app
+├── Workflow_<date>.ar     ← manifest
+├── tests/scenario-NNN.json
+└── plans/e2e-plan.json
+```
+
+Workflows are named `Workflow_<date and time>`, like any other new workflow. An existing workflow is never overwritten. Everything else works as usual: [running and managing tests](/guide/manage-tests), [autohealing](/guide/autoheal), [test parameters](/guide/test-parameters), [reports](/guide/reports) and [settings](/guide/settings).
+
+## Quick Start vs. autoreg.md
+
+`quickstart.md` is a lightweight reference: the URL, your goal, and what Reggie saw on the first page or in the Swagger document. An [`autoreg.md`](/guide/autoreg-md) is a full spec that the `generate-autoreg` skill writes from your app's **source code** and signs.
+
+| | Quick Start (`quickstart.md`) | `autoreg.md` |
+|---|---|---|
+| You provide | A URL or Swagger link | Your app's source code, via your coding agent |
+| Setup | None | Install the [skill](/guide/generate-spec) and run it once |
+| Based on | The live page, or the Swagger document | The source code |
+| Signed and verified | No | Yes |
+| Generate, run, heal and plan tests | Yes | Yes |
+| [Spec updates (deltas)](/guide/spec-updates): update only what changed | No | Yes |
+| [Defects](/guide/fixing-defects) linked to the source files to fix | Filed without source links | Yes |
+| Saved | `Documents/AutoReg/<app>/` | Inside your app's repository (`.autoreg/`) |
+
+Start with Quick Start; move to `autoreg.md` when you want tests grounded in your code, spec deltas, and defects your coding agent can fix straight away.
+
+## Upgrade to autoreg.md later
+
+You keep everything you built with Quick Start:
+
+1. [Generate an `autoreg.md`](/guide/generate-spec) for the same app with the `generate-autoreg` skill.
+2. Open the Quick Start workflow. In the left panel, under its name, click **Upgrade with autoreg.md** and choose the file.
+
+   <img src="/images/quick-start-badge.png" alt="A Quick Start workflow in the Plan Explorer, with the QUICK START badge and the Upgrade with autoreg.md button under its name" width="256" />
+3. AutoReg checks the file's signature and shows what will move. Click **Upgrade**.
+
+Your scenarios, plan, test parameters, run history and defects are copied into the workflow folder in your app's repository (`.autoreg/ui/` or `.autoreg/api/`), and the upgraded workflow opens. Reggie then offers to generate the scenarios your `autoreg.md` describes; existing scenarios stay, and any with the same title are skipped.
+
+Good to know:
+
+- The Quick Start copy is not changed. Delete it whenever you like.
+- The upgrade only accepts an `autoreg.md` whose signature verifies, and of the same kind (UI or API) as the workflow.
+- It won't start while tests are running or scenarios are being generated.
+- If your app's repository already has a workflow of that kind, the upgrade stops and changes nothing, rather than mixing the two.
+- If anything fails part-way, the upgrade is undone.
+
+## Tips
+
+- **Reggie can't open your app:** check the address in a browser first. For `localhost`, make sure the app is running.
+- **Swagger link refused:** use the raw JSON or YAML link, or the Swagger UI page, and make sure it opens without signing in.
+- **API without Swagger:** Reggie uses the API's base URL and your description; tests are less precise than with a Swagger document.

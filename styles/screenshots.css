@@ -1,0 +1,11 @@
+/* App screenshots in the guide: framed, so they stand apart from the page. */
+article img[src^="/images/"] {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  margin: 1rem 0;
+}
+html.dark article img[src^="/images/"] {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+article a.screenshot { display: block; cursor: zoom-in; }

@@ -1,0 +1,50 @@
+---
+title: Reports and Run History
+description: See how your suite is doing over time, spot flaky tests, and export reports for your team or CI.
+---
+
+# Reports and Run History
+
+Every run is saved, so AutoReg can show you trends, not just the last result. Open **Reports** from the chart icon in the activity bar on the left.
+
+## Overview
+
+A summary of the whole workflow: number of scenarios, total runs, pass rate and average duration, plus **Insights** that point out what needs attention. For example, a scenario that fails most often, one that is flaky, the slowest one, or a pass rate that is improving.
+
+<a className="screenshot" href="/images/reports-overview.png" target="_blank" rel="noopener noreferrer"><img src="/images/reports-overview.png" alt="The Reports overview: scenario count, total runs, pass rate and average duration, insights such as a flaky scenario, and a table of scenarios with pass rate, runs and last run" /></a>
+
+The **Scenarios** table lists each scenario's last status, pass rate, number of runs, last run and duration. **Recent Runs** below it lists the latest runs.
+
+## Run History
+
+Every scenario with a strip of its recent results, so flaky tests stand out at a glance. Filter by **Failing**, **Flaky** or **Passing**.
+
+<a className="screenshot" href="/images/reports-history.png" target="_blank" rel="noopener noreferrer"><img src="/images/reports-history.png" alt="Run History: each scenario with coloured pass and fail blocks for its recent runs, flaky ones tagged, and filters for failing, flaky and passing" /></a>
+
+To see an individual past run, open the scenario in the Plan Explorer and pick the run from its run selector. See [Running and managing tests](/guide/manage-tests#run-history-for-one-scenario).
+
+## Charts
+
+**Scenario Health** shows the overall pass rate and each scenario's pass rate. Further tabs show the **Trend**, **Duration** and a **Comparison** between runs.
+
+Click **Add Chart** to build your own: pick a bar, line, area, pie or radar chart, the metric, the date range and the scenarios.
+
+<a className="screenshot" href="/images/reports-charts.png" target="_blank" rel="noopener noreferrer"><img src="/images/reports-charts.png" alt="Charts: the Scenario Health donut and per-scenario pass rates, with a Custom Charts area and an Add Chart button" /></a>
+
+## Save a report
+
+**Report** saves a report to a file to share or attach to a release:
+
+1. Name it, then choose the date range (7, 30 or 90 days, or all time), the status (all, passed or failed) and the scenarios.
+2. Pick a format:
+   - **HTML** or **PDF**, to read and share;
+   - **Email HTML**, to paste into an email;
+   - **CSV**, for a spreadsheet;
+   - **JUnit XML**, **Cucumber JSON** or **CTRF JSON**, for CI dashboards and test-management tools.
+3. Click **Save Report**.
+
+<a className="screenshot" href="/images/reports-save.png" target="_blank" rel="noopener noreferrer"><img src="/images/reports-save.png" alt="The Save Report form with name, date range, status, scenario selection and format options" /></a>
+
+## Ask Reggie about a report
+
+Click **Analyze with AI** on any report view, or ask in chat: *"Why is the pass rate down this week?"* or *"Which tests are flaky?"*. Reggie reads the run data and explains it in plain English. This uses credits, like any chat.

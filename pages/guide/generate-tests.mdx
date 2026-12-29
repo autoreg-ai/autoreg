@@ -7,7 +7,7 @@ description: Create a workflow and run the AI agent to generate your E2E test su
 
 AutoReg uses a three-step agent workflow to generate tests. Each step calls an agent tool that opens a headless browser, captures a live DOM snapshot, and writes files to disk.
 
-> **Before you start:** you need an `autoreg.md` spec. [Generate it with the AutoReg skill](/guide/generate-spec) — see [what the spec contains](/guide/autoreg-md).
+> **Before you start:** this page uses an `autoreg.md` spec. [Generate it with the AutoReg skill](/guide/generate-spec) — see [what the spec contains](/guide/autoreg-md). No spec yet? Enter just your app's URL and use [Quick Start](/guide/start-without-spec) instead.
 >
 > This page describes the browser (UI) flow. An **API spec** goes through the same steps with the API tools (`init_api_test_generation` → `generate_next_api_test` → `generate_api_plan`) and no browser — see [API Testing](/guide/api-testing).
 
@@ -15,11 +15,15 @@ AutoReg uses a three-step agent workflow to generate tests. Each step calls an a
 
 1. Click **New Workflow** (or press `Ctrl+N`)
 2. Fill in the dialog:
-   - **Name** — human-readable workflow name
-   - **URL** — base URL of the application under test
-   - **Spec** — select the generated `autoreg.md` in your app source
+   - **App Base URL** — base URL of the application under test
+   - **autoreg.md** — drop the generated `autoreg.md` from your app source onto the box, or click it to browse. AutoReg checks its signature and shows whether it is a UI or an API spec
+   - **Workflow Name** — appears once a spec is added; defaults to `Workflow_<date and time>`
 3. AutoReg stores the workflow under the selected spec's source folder at `.autoreg/ui/` or `.autoreg/api/`
-4. Click **Create**
+4. Click **Create workflow**
+
+<img src="/images/new-workflow-autoreg.png" alt="The New Workflow dialog with a verified autoreg.md added and the Create workflow button" width="496" />
+
+If you leave the autoreg.md box empty, the button becomes **Quick start with Reggie** — see [Quick Start](/guide/start-without-spec).
 
 The workflow folder and its `.ar` manifest are created under the app source immediately, and Reggie starts in the right sidebar.
 

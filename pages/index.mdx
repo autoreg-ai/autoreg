@@ -7,11 +7,13 @@ description: Test automation desktop app that generates, runs, and auto-heals E2
 
 AutoReg is a **test automation desktop app** that reads your `autoreg.md` spec, opens a real browser, and generates a complete E2E test suite — then runs, analyzes, and auto-heals failing tests with an AI agent.
 
+**No `autoreg.md` yet?** Start from just your app's URL or a Swagger link with [Quick Start](/guide/start-without-spec): Reggie asks what you want to test and builds your first scenario with you.
+
 ## What AutoReg does
 
 | Step | What happens |
 |------|-------------|
-| **1. Get a spec** | [Generate `autoreg.md`](/guide/generate-spec) for your app with the `generate-autoreg` AI skill |
+| **1. Get a spec** | [Generate `autoreg.md`](/guide/generate-spec) for your app with the `generate-autoreg` AI skill — or skip it and [start from a URL](/guide/start-without-spec) |
 | **2. Generate** | The AI agent opens your app in a headless browser, captures live DOM snapshots, and generates `scenario-NNN.json` test files |
 | **3. Plan** | Tests are grouped into logical sections in `plans/e2e-plan.json` |
 | **4. Run** | Execute individual tests or the full suite with one click |
@@ -19,17 +21,28 @@ AutoReg is a **test automation desktop app** that reads your `autoreg.md` spec, 
 
 ## Get started in 5 minutes
 
-1. **Download AutoReg** for your OS from [autoreg.sh/download](https://autoreg.sh/download) and install it
-2. **Launch AutoReg**
-3. **Install the [AutoReg: Skill Installer](/guide/generate-spec) extension** in VS Code — it adds the `generate-autoreg` skill to your coding agent, which writes your `autoreg.md` spec automatically from your app's source code
+**Download AutoReg** for your OS from [autoreg.sh/download](https://autoreg.sh/download), install it and launch it. Then pick one of two ways to start.
 
-Then in the app:
+### Fastest: from a URL (no autoreg.md)
 
-1. **New Workflow** (`Ctrl+N`) — enter a name and your app URL, then select `.autoreg/ui/autoreg.md` or `.autoreg/api/autoreg.md`; workflow files go into that same folder
-2. Watch the agent generate the suite live in the right sidebar
-3. Click the **run icon** next to any test to execute it
+1. **New Workflow** (`Ctrl+N`) — enter your app's web address or a Swagger / OpenAPI link, and leave the autoreg.md box empty
+2. Click **Quick start with Reggie** and tell Reggie what you want to test
+3. Save the scenario Reggie builds, then click the **run icon** next to it
+
+<img src="/images/quick-start-url.png" alt="The New Workflow dialog with a URL entered and the Quick start with Reggie button" width="496" />
+
+Full walkthrough: [Quick Start (no autoreg.md)](/guide/start-without-spec).
+
+### Complete: from your source code (autoreg.md)
+
+1. **Install the [AutoReg: Skill Installer](/guide/generate-spec) extension** in VS Code — it adds the `generate-autoreg` skill to your coding agent, which writes your `autoreg.md` spec automatically from your app's source code
+2. **New Workflow** (`Ctrl+N`) — enter your app URL, then drop in (or browse to) `.autoreg/ui/autoreg.md` or `.autoreg/api/autoreg.md`; workflow files go into that same folder
+3. Watch the agent generate the suite live in the right sidebar
+4. Click the **run icon** next to any test to execute it
 
 Full walkthrough: [Installation](/guide/installation) → [What is autoreg.md](/guide/autoreg-md) → [Generating tests](/guide/generate-tests).
+
+You can start with Quick Start and [upgrade to an `autoreg.md`](/guide/start-without-spec#upgrade-to-autoregmd-later) later without losing your scenarios.
 
 ## Core features
 
@@ -39,14 +52,24 @@ Full walkthrough: [Installation](/guide/installation) → [What is autoreg.md](/
 - **JSON Step DSL** — portable interchange format; readable and editable
 - **Autoheal loop** — `analyze_test_runs` → `regenerate_failed_test` → `apply_scenario_fix`
 - **Model switching** — change the AI model in the chat composer without restart
+- **Quick Start** — [first test from just a URL or Swagger link](/guide/start-without-spec), no spec needed
+- **Spec updates** — [re-run the skill and only affected tests change](/guide/spec-updates)
+- **Defects for your coding agent** — [app bugs are filed with evidence and verified when fixed](/guide/fixing-defects)
+- **UI and API testing** — browser tests and [HTTP API tests](/guide/api-testing) in the same app
 
 ## Quick navigation
 
 - [Installation](/guide/installation) — download, install, first launch
+- [Quick Start (no autoreg.md)](/guide/start-without-spec) — first test from just a URL or Swagger link
 - [What is autoreg.md](/guide/autoreg-md) — what the spec is and what it contains
 - [Generating autoreg.md](/guide/generate-spec) — auto-generate the spec from source code
 - [Generating tests](/guide/generate-tests) — create a workflow and run the 3-step agent
 - [Running and managing tests](/guide/manage-tests) — execute, review, edit scenarios
+- [Test parameters and environments](/guide/test-parameters) — test data, and local / staging / production
+- [Reports and run history](/guide/reports) — trends, flaky tests, exports for CI
+- [Spec updates (deltas)](/guide/spec-updates) — update only the tests your change touched
 - [CLI and CI pipelines](/guide/cli) — run generated tests locally or in GitHub Actions
 - [Autohealing](/guide/autoheal) — analyze failures and regenerate broken tests
+- [Fixing defects](/guide/fixing-defects) — hand app bugs to your coding agent and verify the fix
+- [Settings](/guide/settings) — browser, timeouts, retries, recordings
 - [Quick Reference](/guide/quickstart) — commands, prompts, and DSL cheat sheet
