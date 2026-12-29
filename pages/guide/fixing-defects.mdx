@@ -174,7 +174,14 @@ Every defect is also an [A2A](https://a2a-protocol.org) task. While a workflow i
 
 ## The Defects panel
 
-The bug icon in the activity bar lists every defect with its status. Click one to open the **defect page** — a bug report, not a JSON file:
+The bug icon in the activity bar lists every defect with its status, scenario, feature and severity:
+
+<img src="/images/defects-list.png" alt="The Defects panel listing DEF-0001 and DEF-0002 with their status, scenario, feature and severity" width="300" />
+
+Click one to open the **defect page** — a bug report, not a JSON file:
+
+<a className="screenshot" href="/images/defect.png" target="_blank" rel="noopener noreferrer"><img src="/images/defect.png" alt="A defect page: DEF-0001 with its status, severity and classification, Open scenario and Ask Reggie buttons, the coding agent's report with summary and root cause, why AutoReg blamed the app, and where it fails" /></a>
+
 
 - the status, severity and classification at the top, with **Open scenario**, **Ask Reggie** (or **Verify fix** once a fix is reported), reload, and a raw-JSON toggle
 - the hand-off box with the defect path and the `/fix-autoreg-defect` command, each with a copy button, while the defect still needs a coding agent — replaced by the agent's report (status, summary, root cause, files changed, questions) once it has claimed the defect

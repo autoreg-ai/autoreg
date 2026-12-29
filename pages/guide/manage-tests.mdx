@@ -5,11 +5,28 @@ description: Execute tests, review run results, and edit scenarios manually.
 
 # Running and Managing Tests
 
+## The Plan Explorer
+
+The left panel lists your scenarios grouped into the sections of your plan, with a pass/fail mark from each scenario's last run. The header shows the totals (for example **10 · ✓9 · ✗1**) and, under the workflow name, the [environment](/guide/test-parameters) runs use.
+
+Hover a scenario to show its buttons:
+
+- **▶ Run scenario** runs it.
+- **@ Ask Reggie** opens Reggie with the scenario attached, so you can ask *"why did this fail?"* or *"add a step that checks the total"*.
+
 ## Running a test
 
-Click the **run icon** next to any `scenario-NNN.json` in the left sidebar's **Tests** panel.
+Click a scenario to open it, then click **▶** in the Plan Explorer or **Run again** at the bottom of the scenario view. Each step turns green or red as it runs, with its duration.
 
-AutoReg executes the test and streams output in real-time. (Under the hood, tests run on the Playwright browser-automation engine.) When complete, a run folder is created:
+<a className="screenshot" href="/images/ui-scenario-passed.png" target="_blank" rel="noopener noreferrer"><img src="/images/ui-scenario-passed.png" alt="A passed UI scenario: five plain-English steps, each with a green check and its duration, and a Passed · 2.0s chip" /></a>
+
+When a step fails, the scenario view shows exactly where and why: the failed step is red with the error underneath, and the steps after it are not run.
+
+<a className="screenshot" href="/images/ui-scenario-failed.png" target="_blank" rel="noopener noreferrer"><img src="/images/ui-scenario-failed.png" alt="A failed UI scenario: seven passed steps, then a red step with the message Assertion failed, and the remaining steps not run" /></a>
+
+From here you can let [autoheal](/guide/autoheal) fix a broken test, or let AutoReg [file a defect](/guide/fixing-defects) when the app itself is wrong.
+
+Each run is saved in the workflow folder:
 
 ```
 <app source>/.autoreg/ui/
@@ -17,32 +34,34 @@ AutoReg executes the test and streams output in real-time. (Under the hood, test
     └── 2026-06-23T14-32/
         ├── meta.json
         ├── execution.log
+        ├── diagnostics.json    ← console, page and network errors the app produced
         └── artifacts/
             ├── screenshots/
             └── videos/
 ```
 
-Click a run in the **Runs** panel to view:
-- Step-by-step execution log
-- Screenshots at each step
-- Videos (if video recording is enabled)
-
 ## Running the full suite
 
-In the **Plans** panel, open `e2e-plan.json` and click **Run All**. AutoReg runs every scenario in the plan in sequence.
+Click **Run all** next to **Scenarios** in the Plan Explorer, or ask Reggie: *"run all tests"* or *"run the checkout plan"*. Reggie lists the scenarios and plans and asks which to run if you don't say.
+
+To run in CI or from a terminal, use the [CLI](/guide/cli).
 
 ## Stopping a test run
 
 Click **Stop** in the toolbar (or type `"stop tests"` in chat). The `stop_tests` tool aborts the running test process cleanly.
 
-## Viewing run artifacts
+## Run history for one scenario
 
-For each run:
-- **Execution log** (`execution.log`) — line-by-line step output with pass/fail per step
-- **Screenshots** — captured at key steps and on failure
-- **Videos** — full recording of the browser session
+The **Runs** tab of a scenario shows its latest run. Pick an earlier run from the date selector at the top to see exactly what happened then: the view says **Viewing past run** with the date, the environment it used, and each step's result. Click **Exit history** to go back to the current run.
 
-To view: click the run folder in the left sidebar → artifacts load in the main panel.
+For each run you get:
+
+- the step-by-step result with durations and error messages;
+- **screenshots** of key steps and of the failure, and a **video** and **trace** if enabled in [Settings → Capture](/guide/settings#capture);
+- for API scenarios, the full request and response of every step instead of screenshots;
+- `execution.log` and `diagnostics.json` in the run folder.
+
+For trends across all scenarios (pass rate, flaky tests, exports) see [Reports and Run History](/guide/reports).
 
 ## Editing a scenario manually
 

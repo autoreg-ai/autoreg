@@ -7,6 +7,8 @@ description: Generate and run HTTP API tests from an API spec — no browser —
 
 AutoReg tests two kinds of application: a **UI** (browser end-to-end tests) and an **HTTP API** (request/response tests, no browser). Both start the same way — the `generate-autoreg` skill reads your code and writes a signed `autoreg.md` — and both run inside the same AutoReg workflow experience. This page covers what is different for APIs.
 
+> **Have a Swagger / OpenAPI document?** You can start without an `autoreg.md`: enter the Swagger link in **New Workflow** and use [Quick Start](/guide/start-without-spec). Reggie reads the document's endpoints and builds your first API test with you.
+
 ## 1. Generate the API spec
 
 Run the skill from your coding agent as usual:
@@ -79,7 +81,11 @@ Every generated test is checked against the spec: a request to an endpoint the s
 
 Run a scenario from the sidebar (API tests carry an **API** chip) or ask Reggie. Each run captures the request and response of every step under `runs/<run>/artifacts/http/` with secrets masked, plus `diagnostics.json` for any 5xx or transport failure. The **Runs** tab's preview shows the exchanges — request on the left, response on the right — instead of screenshots.
 
+<a className="screenshot" href="/images/api-scenario.png" target="_blank" rel="noopener noreferrer"><img src="/images/api-scenario.png" alt="An API scenario's run: a POST to /api/orders returning 201 Created and a DELETE cleanup step, with the request body on the left and the response body on the right" /></a>
+
 ## 4. Change any input without regenerating
+
+See also [Test Parameters and Environments](/guide/test-parameters).
 
 Every value an API scenario sends or asserts is a **test parameter**. There are two places to change one:
 

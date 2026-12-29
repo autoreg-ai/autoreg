@@ -1,0 +1,73 @@
+---
+title: Test Parameters and Environments
+description: Keep test data out of your tests, and run the same suite against local, staging and production.
+---
+
+# Test Parameters and Environments
+
+Generated tests never hard-code data such as emails, passwords, search terms or card numbers. They use **parameters** like `{{checkout_email}}`, and the values live in an **environment**. Change a value once and every test that uses it picks it up. Switch environments to run the same suite against a different server.
+
+Open **Test Parameters** from the sliders icon in the activity bar on the left.
+
+<a className="screenshot" href="/images/test-parameters.png" target="_blank" rel="noopener noreferrer"><img src="/images/test-parameters.png" alt="The Test Parameters view: the goodcart-demo environment with its base URL and a table of parameters, their values, source and the scenarios that use them" /></a>
+
+## Environments
+
+The list on the left shows your environments. The first one is created for you and marked **default**.
+
+- **Active — runs use this environment**: test runs use the active environment's base URL and values. Click **Set active** on another environment to switch.
+- **New environment**: add one for staging, production or a teammate's machine. Each has its own base URL and values.
+- **Rename** an environment by clicking its name. Delete it from its header; its values can't be recovered.
+
+You can also pick the environment from the selector under the workflow name in the Plan Explorer.
+
+### Base URL
+
+When an environment is active, every scenario's URLs are re-pointed at its **Base URL**, so a suite generated against `http://localhost:3000` runs unchanged against `https://staging.myshop.com`. Steps can also use the base URL directly as `{{base_url}}`.
+
+## Parameters
+
+The table lists every parameter in the environment:
+
+| Column | Meaning |
+|---|---|
+| **Key** | The name tests use, such as `checkout_email` (written `{{checkout_email}}` in a step) |
+| **Value** | The value for this environment. Click it to edit. Secret values are hidden; use the eye icon to reveal one. |
+| **Source** | `autoreg.md` (seeded from the spec) or `auto` (added when a scenario was generated) |
+| **Used in** | The scenarios that use it, or *not used yet* |
+
+- **Filter** finds a parameter by name or value.
+- **Re-seed** scans `autoreg.md` again and adds any new parameters. Values you already set are kept.
+- Parameters without a value are flagged as **needs a value**. Until you set one, UI scenarios that use it type the raw `{{token}}`, and API scenarios stop at that step before sending anything.
+- A key can't be renamed once scenarios use it, so references never break.
+
+Values are substituted at run time. Scenario files on disk keep their `{{tokens}}`, so the same tests run against every environment.
+
+Parameters are filled in automatically: from `autoreg.md` when you create a workflow, and from new scenarios when Reggie adds them. A [Quick Start](/guide/start-without-spec) test that needs a password or similar value tells you to set it here before you run it.
+
+Built-in values are always available: `{{base_url}}`, `{{timestamp}}`, `{{uuid}}` and `{{now_iso}}`.
+
+## Change a value for one API scenario
+
+API scenarios also have a **Parameters** tab. It shows every value the scenario sends or checks, with its effective value and where it comes from. Edit one there to change it **for that scenario only**, in the active environment. The stored test and the shared value stay as they are.
+
+<a className="screenshot" href="/images/api-parameters.png" target="_blank" rel="noopener noreferrer"><img src="/images/api-parameters.png" alt="An API scenario's Parameters tab listing each parameter, its effective value and its source" /></a>
+
+Or ask Reggie: *"Run the create-order scenario with quantity 0"*. See [API Testing](/guide/api-testing#4-change-any-input-without-regenerating).
+
+At run time a value is taken from, in order:
+
+1. a value captured earlier in the same scenario (a step that saves a response value);
+2. the scenario's own override (API scenarios);
+3. the active environment;
+4. a built-in value.
+
+## Environments in CI
+
+The [CLI](/guide/cli) picks an environment by name:
+
+```
+autoreg run . --all --env staging
+```
+
+Environments are stored in `environments.json` in the workflow folder, so they travel with the workflow in your repository.
