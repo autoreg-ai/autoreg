@@ -29,7 +29,7 @@ AutoReg is a test automation desktop app that reads a plain-language spec of you
 
 ## Prerequisites
 
-- **Operating system:** Windows 10 or later, or macOS (Apple Silicon or Intel)
+- **Operating system:** Windows 10 or later, or macOS 12 or later on Apple Silicon (M1 or later)
 - **Your application under test:** a running instance (local or deployed) with a reachable URL
 - **Test credentials and sample data** for the app you want to test — usernames/passwords for each role you want covered, and realistic sample values for forms
 
@@ -43,7 +43,7 @@ To generate an `autoreg.md` spec (not needed for [Quick Start](#quick-start-no-s
 
    | OS | Installer |
    |----|-----------|
-   | macOS (Apple Silicon & Intel) | `AutoReg.dmg` — open it and drag AutoReg to Applications |
+   | macOS, Apple Silicon (M1 or later) | `AutoReg-arm64.dmg` — open it and drag AutoReg to Applications |
    | Windows 10+ | `AutoReg Setup.exe` — run it and follow the prompts |
 
 2. Launch AutoReg and sign in with Google, GitHub, or an email and password.
