@@ -1,3 +1,18 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://www.autoreg.sh/logo-dark.png">
+  <img src="https://www.autoreg.sh/logo.png" alt="AutoReg" height="72">
+</picture>
+
+[**Download free**](https://www.autoreg.sh/download) · [Docs](https://docs.autoreg.sh/) · [Pricing](https://www.autoreg.sh/pricing) · [Changelog](CHANGELOG.md)
+
+<a href="https://www.youtube.com/watch?v=HIU2Lds-HeU">
+  <img src="https://i.ytimg.com/vi/HIU2Lds-HeU/maxresdefault.jpg" alt="Watch the AutoReg demo on YouTube" width="640">
+</a>
+
+</div>
+
 # AutoReg
 
 AutoReg is a test automation desktop app that reads a plain-language spec of your application, generates a complete end-to-end test suite for it, and keeps that suite passing by automatically diagnosing and fixing tests when they break.
@@ -6,7 +21,7 @@ AutoReg is a test automation desktop app that reads a plain-language spec of you
 
 | Step | What happens |
 |------|-------------|
-| **1. Get a spec** | Generate `autoreg.md` for your app using the AutoReg skill — installs in seconds into any repo, application, or project |
+| **1. Get a spec** | Generate `autoreg.md` for your app using the AutoReg skill — installs in seconds into any repo, application, or project. No spec yet? [Quick Start](#quick-start-no-spec-needed) needs only a URL or Swagger link |
 | **2. Generate** | AutoReg opens your app, inspects it live, and generates a full set of test scenarios |
 | **3. Plan** | Scenarios are grouped into a logical test plan |
 | **4. Run** | Execute individual tests or the whole suite with one click |
@@ -17,8 +32,10 @@ AutoReg is a test automation desktop app that reads a plain-language spec of you
 - **Operating system:** Windows 10 or later, or macOS (Apple Silicon or Intel)
 - **Your application under test:** a running instance (local or deployed) with a reachable URL
 - **Test credentials and sample data** for the app you want to test — usernames/passwords for each role you want covered, and realistic sample values for forms
+
+To generate an `autoreg.md` spec (not needed for [Quick Start](#quick-start-no-spec-needed)), you also need:
+
 - **An editor with an AI coding agent** — VS Code (or a VS Code-compatible editor) running an AI coding agent such as Claude Code, Cursor, GitHub Copilot, Windsurf, or Cline. This is where you install the AutoReg skill and generate `autoreg.md`
-- **A generated `autoreg.md` spec** — see [Generating your spec](#generating-your-spec) below. AutoReg needs this before it can create a workflow
 
 ## Downloading and installing
 
@@ -29,11 +46,19 @@ AutoReg is a test automation desktop app that reads a plain-language spec of you
    | macOS (Apple Silicon & Intel) | `AutoReg.dmg` — open it and drag AutoReg to Applications |
    | Windows 10+ | `AutoReg Setup.exe` — run it and follow the prompts |
 
-2. Launch AutoReg.
+2. Launch AutoReg and sign in with Google, GitHub, or an email and password.
 
-That's it — no accounts or extra setup are required to start using the app.
+Accounts are free and start with 400 credits, which pay for AI work such as generating and fixing tests. Running a test with the ▶ button uses no credits.
 
-## Getting started
+## Quick Start (no spec needed)
+
+1. Click **New Workflow** and enter your app's URL or a Swagger link.
+2. Leave the `autoreg.md` box empty and click **Quick start with Reggie**, AutoReg's AI agent.
+3. Tell Reggie what you want to test, and it builds your first scenario with you.
+
+You can upgrade to an `autoreg.md` later without losing your scenarios. See the [full Quick Start guide](https://docs.autoreg.sh/guide/start-without-spec).
+
+## Getting started with a spec
 
 1. **Generate your spec.** Install the **AutoReg: Skill Installer** extension in your editor and run it against your app — it produces `autoreg.md`, the spec that describes your app to AutoReg. See [Generating your spec](#generating-your-spec) below.
 2. **Create a new workflow** in AutoReg (`Ctrl+N`) — enter a name and your app URL, then select `.autoreg/ui/autoreg.md` or `.autoreg/api/autoreg.md`. AutoReg reuses that folder and saves the `.ar` manifest there under the workflow name.
@@ -43,7 +68,7 @@ That's it — no accounts or extra setup are required to start using the app.
 
 ## Generating your spec
 
-`autoreg.md` is the one input AutoReg needs to understand your application — what it does, its URL, test credentials, the features to cover, and the edge cases that matter. AutoReg uses it to generate every test in your suite, so it isn't something you write by hand: it's produced by the AutoReg skill, which reads your application and writes the spec for you.
+`autoreg.md` gives AutoReg a full picture of your application — what it does, its URL, test credentials, the features to cover, and the edge cases that matter. AutoReg uses it to generate a complete test suite. It isn't something you write by hand: it's produced by the AutoReg skill, which reads your application and writes the spec for you.
 
 **Installing the skill:**
 
@@ -132,4 +157,4 @@ If you need to report an issue, AutoReg keeps a rotating log of app activity:
 
 ## Learn more
 
-The full documentation covers each of these topics in depth, including the complete guide to generating `autoreg.md`, the test step reference, and troubleshooting tips.
+The [full documentation](https://docs.autoreg.sh/) covers each of these topics in depth, including the complete guide to generating `autoreg.md`, the test step reference, and troubleshooting tips.
