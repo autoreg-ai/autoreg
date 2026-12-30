@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.1.0 - 2026-12-29
+
+- Quick Start: first scenario from a blank slate (no autoreg.md), with upgrade to autoreg.md (#16) (eca738f)
+- Document cloud services, accounts and billing (#17) (877fd35)
+- fix(deps): update @vitejs/plugin-react to 5.2.0 for Vite 8 (#15) (8d4aaa2)
+- Credits: show Pro vs bought credits in the credit chip tooltip (#14) (a66c68b)
+- Merge pull request #13 from autoreg-ai/fix/restore-firebase-11 (5601acf)
+- fix(deps): restore firebase to ^11.10.0 (53d3a68)
+- Merge pull request #11 from autoreg-ai/feature/stripe-billing (4b6411c)
+- feat(billing): exactly-once credit flush, billing links, Firestore rules (5c03409)
+- chore: update dependencies to latest versions (2815589)
+- fix: add repository metadata to package.json (421129b)
+
 ## v1.0.0 - 2026-11-06
 
 - Merge pull request #10 from autoreg-ai/deltas (f2092ad)
